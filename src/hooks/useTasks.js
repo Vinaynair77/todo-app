@@ -36,8 +36,18 @@ function useTasks() {
     }
   }
 
-  const addTask = ({ title, dueDate, type = 'personal', members = [], teamId = null }) =>
-    mutate('/api/tasks', { method: 'POST', body: { title, dueDate, type, members, teamId } })
+  const addTask = ({
+    title,
+    dueDate,
+    type = 'personal',
+    priority = 'medium',
+    members = [],
+    teamId = null,
+  }) =>
+    mutate('/api/tasks', {
+      method: 'POST',
+      body: { title, dueDate, type, priority, members, teamId },
+    })
 
   const updateTaskSharing = (id, payload) =>
     mutate(`/api/tasks/${id}`, { method: 'PATCH', body: payload })

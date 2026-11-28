@@ -23,6 +23,12 @@
   --team-badge-text: #0369a1;
   --personal-badge-bg: #f3f4f6;
   --personal-badge-text: #4b5563;
+  --priority-high-bg: #fee2e2;
+  --priority-high-text: #b91c1c;
+  --priority-medium-bg: #fef3c7;
+  --priority-medium-text: #92400e;
+  --priority-low-bg: #dcfce7;
+  --priority-low-text: #166534;
   --shadow-sm: 0 1px 2px rgb(17 24 39 / 4%);
   --shadow-md: 0 8px 24px rgb(17 24 39 / 8%);
   --shadow-lg: 0 20px 50px rgb(17 24 39 / 25%);
@@ -55,6 +61,12 @@
   --team-badge-text: #7dd3fc;
   --personal-badge-bg: #2e3443;
   --personal-badge-text: #cbd2e0;
+  --priority-high-bg: #3a2028;
+  --priority-high-text: #fca5a5;
+  --priority-medium-bg: #3a2f1c;
+  --priority-medium-text: #fcd34d;
+  --priority-low-bg: #1c3328;
+  --priority-low-text: #86efac;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 25%);
   --shadow-md: 0 8px 24px rgb(0 0 0 / 35%);
   --shadow-lg: 0 20px 50px rgb(0 0 0 / 50%);

@@ -11,6 +11,7 @@ team tasks with due dates and completion history.
 - Undo an accidental completion from a toast shown right after marking a task complete
 - Overdue highlighting, restore, delete, clear history
 - Search and filter both open tasks and History by text, type, owner, or due status
+- Assign a Low / Medium / High priority; open tasks are sorted by priority, then due date
 - Sign up / sign in with an email address or username, or with Google
 - **Personal tasks** stay private to each account
 - **Team tasks** can be shared with a named team or with individual accounts
@@ -43,6 +44,15 @@ time, so the counts and rows in each panel reflect only what matches.
   filter hides all of its tasks.
 
 Filters are local to the session; they are not saved to the server and reset on reload.
+
+## Task priority
+
+Choose **Low**, **Medium**, or **High** when creating a task. Every task row shows a color-coded
+priority badge (in both the open list and History), and tasks without a saved value are treated as
+**Medium**. Existing tasks are migrated to Medium automatically.
+
+Open tasks are sorted by priority first (**High → Medium → Low**), then by due date and creation
+time. Priority does not change the completion behaviour, sharing rules, or History ordering.
 
 ## Undoing a completion
 
@@ -109,7 +119,7 @@ Rules for both kinds of sharing:
 | `POST` | `/api/teams` | Create a team (`name`, `members: []`) |
 | `PATCH` | `/api/teams/:id` | Rename a team and/or replace its `members` |
 | `DELETE` | `/api/teams/:id` | Delete a team (tasks become directly shared) |
-| `POST` | `/api/tasks` | Create a task (`type`, `teamId`, or `members`) |
+| `POST` | `/api/tasks` | Create a task (`type`, `priority`, `teamId`, or `members`) |
 | `PATCH` | `/api/tasks/:id` | Complete/restore (`completed`), set `teamId`, or set `members` |
 | `DELETE` | `/api/tasks/:id` | Delete a task you can see (creator or member) |
 | `DELETE` | `/api/tasks/history` | Delete your own completed tasks |

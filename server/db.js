@@ -52,7 +52,8 @@ db.exec(`
     completed_at INTEGER,
     type TEXT NOT NULL DEFAULT 'personal',
     completed_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
-    team_id INTEGER REFERENCES teams(id) ON DELETE SET NULL
+    team_id INTEGER REFERENCES teams(id) ON DELETE SET NULL,
+    priority TEXT NOT NULL DEFAULT 'medium'
   );
 
   CREATE TABLE IF NOT EXISTS task_members (
@@ -95,5 +96,9 @@ if (!taskColumns.some((column) => column.name === 'completed_by')) {
 // Migration: named teams — a task may be shared with a team instead of individuals.
 if (!db.prepare('PRAGMA table_info(tasks)').all().some((column) => column.name === 'team_id')) {
   db.exec('ALTER TABLE tasks ADD COLUMN team_id INTEGER REFERENCES teams(id) ON DELETE SET NULL')
+}
+// Migration: task priority. Existing tasks keep the default medium level.
+if (!db.prepare('PRAGMA table_info(tasks)').all().some((column) => column.name === 'priority')) {
+  db.exec("ALTER TABLE tasks ADD COLUMN priority TEXT NOT NULL DEFAULT 'medium'")
 }
 db.exec('CREATE INDEX IF NOT EXISTS idx_tasks_team ON tasks(team_id)')

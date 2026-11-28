@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import MemberPicker from './MemberPicker'
 
-const EMPTY_FORM = { title: '', dueDate: '' }
+const EMPTY_FORM = { title: '', dueDate: '', priority: 'medium' }
 
 function TaskForm({ onAdd, owner, type, teams = [], onManageTeams }) {
   const isTeam = type === 'team'
@@ -94,6 +94,15 @@ function TaskForm({ onAdd, owner, type, teams = [], onManageTeams }) {
           </p>
         </div>
       </div>
+
+      <label className="field">
+        <span className="field-label">Priority</span>
+        <select value={form.priority} onChange={handleChange('priority')}>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
 
       {isTeam && (
         <div className="field">

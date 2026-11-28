@@ -12,6 +12,7 @@ import TaskFilters from './TaskFilters'
 import { DEFAULT_FILTERS, filterTasks, hasActiveFilters } from '../utils/filters'
 
 const UNDO_TIMEOUT_MS = 7000
+const PRIORITY_RANK = { high: 0, medium: 1, low: 2 }
 
 function TodoApp({ user }) {
   const { logout } = useAuth()
@@ -44,7 +45,12 @@ function TodoApp({ user }) {
     () =>
       tasks
         .filter((task) => !task.completed)
-        .sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate) || a.createdAt - b.createdAt),
+        .sort(
+          (a, b) =>
+            (PRIORITY_RANK[a.priority] ?? 1) - (PRIORITY_RANK[b.priority] ?? 1) ||
+            new Date(a.dueDate) - new Date(b.dueDate) ||
+            a.createdAt - b.createdAt,
+        ),
     [tasks],
   )
 

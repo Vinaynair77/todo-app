@@ -10,10 +10,11 @@ router.use(requireAuth)
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 const TASK_TYPES = new Set(['personal', 'team'])
+const TASK_PRIORITIES = new Set(['low', 'medium', 'high'])
 
 const TASK_SELECT = `
   SELECT t.id, t.title, t.due_date, t.completed, t.created_at, t.completed_at,
-         t.type, t.user_id, t.completed_by, t.team_id,
+         t.type, t.priority, t.user_id, t.completed_by, t.team_id,
          creator.identifier AS owner,
          completer.identifier AS completed_by_identifier,
          team.name AS team_name
@@ -39,6 +40,7 @@ function taskToJson(row, members) {
     title: row.title,
     dueDate: row.due_date,
     type: row.type,
+    priority: row.priority ?? 'medium',
     owner: row.owner,
     ownerId: Number(row.user_id),
     team: row.team_id == null ? null : { id: Number(row.team_id), name: row.team_name },
@@ -179,6 +181,7 @@ router.post('/', (req, res) => {
     title,
     dueDate,
     type = 'personal',
+    priority = 'medium',
     members: memberInput = [],
     teamId: teamIdInput = null,
   } = req.body ?? {}
@@ -197,6 +200,10 @@ router.post('/', (req, res) => {
   }
   if (!TASK_TYPES.has(type)) {
     res.status(400).json({ error: 'Task type must be "personal" or "team".' })
+    return
+  }
+  if (!TASK_PRIORITIES.has(priority)) {
+    res.status(400).json({ error: 'Task priority must be "low", "medium", or "high".' })
     return
   }
 
@@ -236,10 +243,10 @@ router.post('/', (req, res) => {
   try {
     const result = db
       .prepare(
-        `INSERT INTO tasks (user_id, title, due_date, completed, created_at, type, team_id)
-         VALUES (?, ?, ?, 0, ?, ?, ?)`,
+        `INSERT INTO tasks (user_id, title, due_date, completed, created_at, type, team_id, priority)
+         VALUES (?, ?, ?, 0, ?, ?, ?, ?)`,
       )
-      .run(req.user.id, title.trim(), dueDate, Date.now(), type, teamId)
+      .run(req.user.id, title.trim(), dueDate, Date.now(), type, teamId, priority)
     taskId = Number(result.lastInsertRowid)
 
     const insertMember = db.prepare(
