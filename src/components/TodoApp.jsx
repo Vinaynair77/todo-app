@@ -8,6 +8,8 @@ import History from './History'
 import ShareTaskDialog from './ShareTaskDialog'
 import TeamsDialog from './TeamsDialog'
 import ThemeToggle from './ThemeToggle'
+import TaskFilters from './TaskFilters'
+import { DEFAULT_FILTERS, filterTasks, hasActiveFilters } from '../utils/filters'
 
 const UNDO_TIMEOUT_MS = 7000
 
@@ -33,6 +35,7 @@ function TodoApp({ user }) {
   const [formType, setFormType] = useState('personal')
   const [sharingTask, setSharingTask] = useState(null)
   const [teamsOpen, setTeamsOpen] = useState(false)
+  const [filters, setFilters] = useState(DEFAULT_FILTERS)
   const [undoEntries, setUndoEntries] = useState([])
   const undoTimers = useRef(new Map())
   const undoKey = useRef(0)
@@ -49,6 +52,24 @@ function TodoApp({ user }) {
     () => tasks.filter((task) => task.completed).sort((a, b) => b.completedAt - a.completedAt),
     [tasks],
   )
+
+  const visibleActiveTasks = useMemo(() => filterTasks(activeTasks, filters), [activeTasks, filters])
+  const visibleHistoryTasks = useMemo(
+    () => filterTasks(historyTasks, filters),
+    [historyTasks, filters],
+  )
+  const filtersActive = hasActiveFilters(filters)
+
+  const owners = useMemo(() => {
+    const identifiers = new Set([user.identifier])
+    tasks.forEach((task) => {
+      if (task.owner) identifiers.add(task.owner)
+    })
+    return Array.from(identifiers).sort((a, b) => a.localeCompare(b))
+  }, [tasks, user.identifier])
+
+  const changeFilter = (key, value) => setFilters((current) => ({ ...current, [key]: value }))
+  const clearFilters = () => setFilters(DEFAULT_FILTERS)
 
   // Team changes can affect task visibility and labels, so refetch both.
   const handleCreateTeam = async (payload) => {
@@ -118,7 +139,8 @@ function TodoApp({ user }) {
           </div>
         </div>
         <p className="app-subtitle">
-          {activeTasks.length} open · {historyTasks.length} completed
+          {visibleActiveTasks.length} open · {visibleHistoryTasks.length} completed
+          {filtersActive && ' (filtered)'}
         </p>
       </header>
 
@@ -163,17 +185,26 @@ function TodoApp({ user }) {
           onManageTeams={() => setTeamsOpen(true)}
         />
 
+        <TaskFilters
+          filters={filters}
+          owners={owners}
+          onChange={changeFilter}
+          onClear={clearFilters}
+        />
+
         <section className="panel">
           <div className="panel-head">
             <h2 className="panel-title">
-              Tasks <span className="count-badge">{activeTasks.length}</span>
+              Tasks <span className="count-badge">{visibleActiveTasks.length}</span>
             </h2>
           </div>
           {loading ? (
             <p className="loading">Loading your tasks…</p>
           ) : (
             <TaskList
-              tasks={activeTasks}
+              tasks={visibleActiveTasks}
+              isFiltered={filtersActive}
+              onClearFilters={clearFilters}
               onComplete={handleComplete}
               onDelete={deleteTask}
               onShare={setSharingTask}
@@ -184,7 +215,7 @@ function TodoApp({ user }) {
         <section className="panel">
           <div className="panel-head">
             <h2 className="panel-title">
-              History <span className="count-badge">{historyTasks.length}</span>
+              History <span className="count-badge">{visibleHistoryTasks.length}</span>
             </h2>
             {historyTasks.length > 0 && (
               <button
@@ -204,7 +235,9 @@ function TodoApp({ user }) {
             <p className="loading">Loading your tasks…</p>
           ) : (
             <History
-              tasks={historyTasks}
+              tasks={visibleHistoryTasks}
+              isFiltered={filtersActive}
+              onClearFilters={clearFilters}
               onRestore={restoreTask}
               onDelete={deleteTask}
               onShare={setSharingTask}

@@ -10,6 +10,7 @@ team tasks with due dates and completion history.
 - Complete tasks to move them into the history (with completion timestamps)
 - Undo an accidental completion from a toast shown right after marking a task complete
 - Overdue highlighting, restore, delete, clear history
+- Search and filter both open tasks and History by text, type, owner, or due status
 - Sign up / sign in with an email address or username, or with Google
 - **Personal tasks** stay private to each account
 - **Team tasks** can be shared with a named team or with individual accounts
@@ -27,6 +28,21 @@ the app header next to your account name.
 - Clicking the toggle saves your choice in `localStorage` (key `todo-app-theme`), so it persists
   across refreshes, sign-outs, and different accounts on the same browser.
 - Form fields, menus, dialogs, badges, and the sign-in page all use the same theme.
+
+## Search and filters
+
+The filter bar above the task list applies to **both** the open Tasks list and History at the same
+time, so the counts and rows in each panel reflect only what matches.
+
+- **Search** matches the task title, owner, team name, and shared members (case-insensitive).
+- **Type** narrows to personal or team tasks.
+- **Owner** narrows to one account; the list includes you and every owner of a task you can see.
+- **Due status** offers Overdue (due date has passed, including completed tasks), Next 7 days,
+  Has a due date, and No due date.
+- **Clear filters** resets everything at once. It also appears inside an empty panel when a
+  filter hides all of its tasks.
+
+Filters are local to the session; they are not saved to the server and reset on reload.
 
 ## Undoing a completion
 
