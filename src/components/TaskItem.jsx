@@ -1,5 +1,7 @@
 import { formatDueDate, formatCompletedAt, isOverdue } from '../utils/date'
 
+const PRIORITY_LABELS = { low: 'Low', medium: 'Medium', high: 'High' }
+
 function sharingLabel(task) {
   const members = task.members ?? []
   if (task.team) {
@@ -22,6 +24,9 @@ function TaskItem({ task, onComplete, onRestore, onDelete, onShare }) {
           <span className="task-title">
             <span className={`task-type-badge${isTeam ? '' : ' personal'}`}>
               {isTeam ? 'Team' : 'Personal'}
+            </span>
+            <span className={`priority-badge priority-${task.priority ?? 'medium'}`}>
+              {PRIORITY_LABELS[task.priority] ?? 'Medium'}
             </span>
             {task.title}
           </span>
@@ -83,6 +88,9 @@ function TaskItem({ task, onComplete, onRestore, onDelete, onShare }) {
         <span className="task-title">
           <span className={`task-type-badge${isTeam ? '' : ' personal'}`}>
             {isTeam ? 'Team' : 'Personal'}
+          </span>
+          <span className={`priority-badge priority-${task.priority ?? 'medium'}`}>
+            {PRIORITY_LABELS[task.priority] ?? 'Medium'}
           </span>
           {task.title}
         </span>
