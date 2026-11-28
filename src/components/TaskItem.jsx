@@ -1,6 +1,7 @@
-import { formatDueDate, formatCompletedAt, isOverdue } from '../utils/date'
+import { formatDueDate, formatCompletedAt, getDueReminder } from '../utils/date'
 
 const PRIORITY_LABELS = { low: 'Low', medium: 'Medium', high: 'High' }
+const REMINDER_LABELS = { overdue: 'Overdue', today: 'Today', tomorrow: 'Tomorrow' }
 
 function sharingLabel(task) {
   const members = task.members ?? []
@@ -73,10 +74,10 @@ function TaskItem({ task, onComplete, onRestore, onDelete, onShare }) {
     )
   }
 
-  const overdue = isOverdue(task)
+  const reminder = getDueReminder(task)
 
   return (
-    <li className={`task${overdue ? ' task-overdue' : ''}`}>
+    <li className={`task${reminder ? ` task-${reminder}` : ''}`}>
       <input
         type="checkbox"
         className="task-checkbox"
@@ -92,6 +93,11 @@ function TaskItem({ task, onComplete, onRestore, onDelete, onShare }) {
           <span className={`priority-badge priority-${task.priority ?? 'medium'}`}>
             {PRIORITY_LABELS[task.priority] ?? 'Medium'}
           </span>
+          {reminder && (
+            <span className={`reminder-badge reminder-${reminder}`}>
+              {REMINDER_LABELS[reminder]}
+            </span>
+          )}
           {task.title}
         </span>
         <span className="task-meta">
@@ -106,9 +112,9 @@ function TaskItem({ task, onComplete, onRestore, onDelete, onShare }) {
             </span>
           )}
           {task.dueDate && (
-            <span className={overdue ? 'due overdue-text' : 'due'}>
+            <span className={`due${reminder ? ` due-${reminder}` : ''}`}>
               due {formatDueDate(task.dueDate)}
-              {overdue ? ' · overdue' : ''}
+              {reminder ? ` · ${REMINDER_LABELS[reminder].toLowerCase()}` : ''}
             </span>
           )}
         </span>

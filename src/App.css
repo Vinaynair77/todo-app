@@ -259,6 +259,53 @@
   font-weight: 600;
 }
 
+.task-today {
+  border-color: var(--reminder-today-border);
+  background: var(--reminder-today-wash);
+}
+
+.task-tomorrow {
+  border-color: var(--reminder-tomorrow-border);
+  background: var(--reminder-tomorrow-wash);
+}
+
+.due-today {
+  color: var(--reminder-today-text);
+  font-weight: 600;
+}
+
+.due-tomorrow {
+  color: var(--reminder-tomorrow-text);
+  font-weight: 600;
+}
+
+.reminder-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.reminder-overdue {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.reminder-today {
+  background: var(--reminder-today-bg);
+  color: var(--reminder-today-text);
+}
+
+.reminder-tomorrow {
+  background: var(--reminder-tomorrow-bg);
+  color: var(--reminder-tomorrow-text);
+}
+
 .task-actions {
   display: flex;
   align-items: center;

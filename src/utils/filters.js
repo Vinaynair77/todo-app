@@ -1,3 +1,5 @@
+import { dueStatus } from './date'
+
 const SOON_DAYS = 7
 
 export const DEFAULT_FILTERS = {
@@ -35,7 +37,9 @@ function matchesDue(task, due) {
 
   const end = endOfDueDay(task.dueDate)
   const now = new Date()
-  if (due === 'overdue') return end < now
+  if (due === 'overdue') return dueStatus(task.dueDate) === 'overdue'
+  if (due === 'today') return dueStatus(task.dueDate) === 'today'
+  if (due === 'tomorrow') return dueStatus(task.dueDate) === 'tomorrow'
   if (due === 'soon') {
     const soon = new Date(now.getTime() + SOON_DAYS * 24 * 60 * 60 * 1000)
     return end >= now && end <= soon
