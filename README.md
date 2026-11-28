@@ -9,7 +9,8 @@ team tasks with due dates and completion history.
 - Add tasks with a due date; the owner is the signed-in account
 - Complete tasks to move them into the history (with completion timestamps)
 - Undo an accidental completion from a toast shown right after marking a task complete
-- Overdue highlighting, restore, delete, clear history
+- Overdue highlighting and due-date reminders for tasks due today or tomorrow
+- Restore, delete, clear history
 - Search and filter both open tasks and History by text, type, owner, or due status
 - Assign a Low / Medium / High priority; open tasks are sorted by priority, then due date
 - Sign up / sign in with an email address or username, or with Google
@@ -38,12 +39,22 @@ time, so the counts and rows in each panel reflect only what matches.
 - **Search** matches the task title, owner, team name, and shared members (case-insensitive).
 - **Type** narrows to personal or team tasks.
 - **Owner** narrows to one account; the list includes you and every owner of a task you can see.
-- **Due status** offers Overdue (due date has passed, including completed tasks), Next 7 days,
-  Has a due date, and No due date.
+- **Due status** offers Overdue (due date has passed, including completed tasks), Due today,
+  Due tomorrow, Next 7 days, Has a due date, and No due date.
 - **Clear filters** resets everything at once. It also appears inside an empty panel when a
   filter hides all of its tasks.
 
 Filters are local to the session; they are not saved to the server and reset on reload.
+
+## Due-date reminders
+
+Open tasks due **today** get a blue highlight and a **Today** badge; tasks due **tomorrow** get a
+purple highlight and a **Tomorrow** badge. Overdue tasks keep the existing red treatment and now
+also show an **Overdue** badge. Reminders are based on calendar days in your local time zone, so a
+task due today stays marked as "today" until the day ends.
+
+Completed tasks in History do not show reminders, but the new **Due today** and **Due tomorrow**
+filter options apply to both the open list and History.
 
 ## Task priority
 

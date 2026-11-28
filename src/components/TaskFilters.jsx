@@ -58,6 +58,8 @@ function TaskFilters({ filters, owners, onChange, onClear }) {
           >
             <option value="all">Any due date</option>
             <option value="overdue">Overdue</option>
+            <option value="today">Due today</option>
+            <option value="tomorrow">Due tomorrow</option>
             <option value="soon">Next 7 days</option>
             <option value="dated">Has a due date</option>
             <option value="none">No due date</option>
